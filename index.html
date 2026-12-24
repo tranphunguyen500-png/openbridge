@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7f2">
+    <meta name="description" content="Find essential services in your community. A lightweight, multilingual OpenBridge prototype.">
+    <title>OpenBridge — Find help around you</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%23185d4d'/%3E%3Cpath d='M11 20h18M20 11v18' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="OpenBridge home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span></span>
+        <span>openbridge</span>
+      </a>
+      <div class="topbar-actions">
+        <span class="prototype-label" data-i18n="prototype">COMMUNITY DIRECTORY · PROTOTYPE</span>
+        <label class="sr-only" for="language" data-i18n="languageLabel">Language</label>
+        <select class="language-select" id="language" aria-label="Choose language">
+          <option value="en">English</option>
+          <option value="vi">Tiếng Việt</option>
+        </select>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="live-dot"></span><span data-i18n="eyebrow">A little closer to the support you need</span></p>
+          <h1 id="hero-title" data-i18n="headline">Good help should be<br><em>easier to find.</em></h1>
+          <p class="hero-description" data-i18n="intro">Search for health, food, learning, and other essential services shared by people in your community.</p>
+        </div>
+        <div class="search-panel">
+          <label for="search" data-i18n="searchLabel">What are you looking for?</label>
+          <div class="search-control">
+            <span class="search-icon" aria-hidden="true"></span>
+            <input id="search" type="search" autocomplete="off" placeholder="Try “free clinic” or a neighborhood" data-i18n-placeholder="searchPlaceholder">
+            <button class="search-clear" id="clear-search" type="button" aria-label="Clear search" hidden>×</button>
+          </div>
+          <p class="search-hint"><span class="pin-icon" aria-hidden="true">⌖</span><span data-i18n="searchHint">Search listings by name, service, or location</span></p>
+        </div>
+        <span class="hero-orbit orbit-one" aria-hidden="true"></span>
+        <span class="hero-orbit orbit-two" aria-hidden="true"></span>
+      </section>
+
+      <section class="directory-section" aria-labelledby="directory-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow section-eyebrow" data-i18n="directoryEyebrow">LOCAL KNOWLEDGE, SHARED</p>
+            <h2 id="directory-title" data-i18n="directoryTitle">Explore essential services</h2>
+          </div>
+          <button id="add-service" class="button button-primary" type="button"><span aria-hidden="true">＋</span><span data-i18n="addService">Add a service</span></button>
+        </div>
+
+        <div class="category-list" role="group" aria-label="Filter services by category" id="categories">
+          <button class="category-chip active" type="button" data-category="all" aria-pressed="true"><span aria-hidden="true">✳</span><span data-i18n="allServices">All services</span></button>
+          <button class="category-chip" type="button" data-category="health" aria-pressed="false"><span aria-hidden="true">✚</span><span data-i18n="health">Health</span></button>
+          <button class="category-chip" type="button" data-category="food" aria-pressed="false"><span aria-hidden="true">♧</span><span data-i18n="food">Food</span></button>
+          <button class="category-chip" type="button" data-category="shelter" aria-pressed="false"><span aria-hidden="true">⌂</span><span data-i18n="shelter">Shelter</span></button>
+          <button class="category-chip" type="button" data-category="learning" aria-pressed="false"><span aria-hidden="true">▤</span><span data-i18n="learning">Learning</span></button>
+          <button class="category-chip" type="button" data-category="work" aria-pressed="false"><span aria-hidden="true">↗</span><span data-i18n="work">Work</span></button>
+          <button class="category-chip" type="button" data-category="legal" aria-pressed="false"><span aria-hidden="true">⚖</span><span data-i18n="legal">Legal</span></button>
+        </div>
+
+        <div class="results-bar">
+          <p id="result-count" aria-live="polite"></p>
+          <span class="demo-note"><span class="demo-dot"></span><span data-i18n="demoNote">Examples are illustrative, not real listings</span></span>
+        </div>
+        <div class="service-grid" id="service-grid" aria-live="polite"></div>
+        <div class="empty-state" id="empty-state" hidden>
+          <span class="empty-icon" aria-hidden="true">⌕</span>
+          <h3 data-i18n="emptyTitle">No matching services yet</h3>
+          <p data-i18n="emptyText">Try another search, or add a service you know about.</p>
+          <button class="button button-secondary" id="empty-add" type="button" data-i18n="addService">Add a service</button>
+        </div>
+      </section>
+
+      <section class="share-banner">
+        <div class="share-icon" aria-hidden="true">↗</div>
+        <div>
+          <h2 data-i18n="shareTitle">Know a helpful place?</h2>
+          <p data-i18n="shareText">Share it with your community. Your additions stay on this device in this prototype.</p>
+        </div>
+        <button id="share-add" class="button button-light" type="button" data-i18n="shareButton">Share a service <span aria-hidden="true">→</span></button>
+      </section>
+
+      <p class="safety-note"><span aria-hidden="true">ⓘ</span> <span data-i18n="safetyNote">OpenBridge is a prototype, not an emergency service. Sample listings are fictional; always verify details before visiting.</span></p>
+    </main>
+
+    <footer class="footer">
+      <a class="brand footer-brand" href="#"><span class="brand-mark" aria-hidden="true"><span></span><span></span></span><span>openbridge</span></a>
+      <p data-i18n="footerText">Built for neighbors, wherever they are.</p>
+      <button id="export-data" class="text-button" type="button" data-i18n="exportData">Export my listings</button>
+    </footer>
+
+    <dialog id="service-dialog" class="service-dialog" aria-labelledby="form-title">
+      <form id="service-form">
+        <div class="dialog-heading">
+          <div>
+            <p class="eyebrow section-eyebrow" data-i18n="formEyebrow">COMMUNITY CONTRIBUTION</p>
+            <h2 id="form-title" data-i18n="formTitle">Share a service</h2>
+          </div>
+          <button class="icon-button" id="close-dialog" type="button" aria-label="Close">×</button>
+        </div>
+        <p class="form-note" data-i18n="formNote">Only add public information. In this prototype, this listing is saved on your device and is not shared with others.</p>
+        <label for="service-name" data-i18n="nameLabel">Service name <span>*</span></label>
+        <input id="service-name" name="name" required maxlength="90" autocomplete="organization">
+        <div class="form-row">
+          <div>
+            <label for="service-category" data-i18n="categoryLabel">Category <span>*</span></label>
+            <select id="service-category" name="category" required>
+              <option value="health" data-i18n="health">Health</option>
+              <option value="food" data-i18n="food">Food</option>
+              <option value="shelter" data-i18n="shelter">Shelter</option>
+              <option value="learning" data-i18n="learning">Learning</option>
+              <option value="work" data-i18n="work">Work</option>
+              <option value="legal" data-i18n="legal">Legal</option>
+            </select>
+          </div>
+          <div>
+            <label for="service-cost" data-i18n="costLabel">Cost</label>
+            <select id="service-cost" name="cost">
+              <option value="unknown" data-i18n="costUnknown">Not sure</option>
+              <option value="free" data-i18n="costFree">Free</option>
+              <option value="low-cost" data-i18n="costLow">Low cost</option>
+              <option value="paid" data-i18n="costPaid">Paid</option>
+            </select>
+          </div>
+        </div>
+        <label for="service-location" data-i18n="locationLabel">Neighborhood or address <span>*</span></label>
+        <input id="service-location" name="location" required maxlength="120" autocomplete="street-address">
+        <label for="service-description" data-i18n="descriptionLabel">What help is available?</label>
+        <textarea id="service-description" name="description" rows="3" maxlength="300"></textarea>
+        <div class="form-row">
+          <div>
+            <label for="service-hours" data-i18n="hoursLabel">Opening hours</label>
+            <input id="service-hours" name="hours" maxlength="100">
+          </div>
+          <div>
+            <label for="service-contact" data-i18n="contactLabel">Public phone or website</label>
+            <input id="service-contact" name="contact" maxlength="120" autocomplete="url">
+          </div>
+        </div>
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+        <div class="dialog-actions">
+          <button class="button button-secondary" id="cancel-dialog" type="button" data-i18n="cancel">Cancel</button>
+          <button class="button button-primary" type="submit" data-i18n="saveService">Save on this device</button>
+        </div>
+      </form>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
