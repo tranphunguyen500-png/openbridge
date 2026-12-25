@@ -87,6 +87,7 @@ h1 em { color: var(--green); font-style: normal; }
 .service-description { min-height: 34px; margin: 0 0 15px; color: #78847f; font-size: 11px; line-height: 1.55; }
 .service-meta { display: grid; gap: 8px; padding-top: 12px; margin-top: auto; border-top: 1px solid #eef0ec; }
 .meta-row { display: flex; align-items: flex-start; gap: 8px; color: #687773; font-size: 10px; line-height: 1.4; }
+.meta-row a { color: var(--green); text-decoration: underline; text-underline-offset: 2px; }
 .meta-icon { flex: 0 0 13px; color: var(--green); text-align: center; font-size: 12px; }
 .cost-label { margin-left: auto; padding: 3px 6px; color: #5d7569; background: #eef4ef; border-radius: 4px; font-size: 9px; white-space: nowrap; }
 .empty-state { padding: 54px 20px; text-align: center; border: 1px dashed #d6dfd7; border-radius: 12px; background: rgb(255 255 255 / 55%); }

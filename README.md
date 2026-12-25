@@ -17,31 +17,32 @@ These sources describe important parts of the access and connectivity problem; t
 
 ## Try the prototype
 
-Open `index.html` in a modern browser, or serve this folder with any static web server. There is no build step, account, tracker, or third-party runtime dependency.
+**Quick start:** on GitHub, choose **Code → Download ZIP**, extract the folder, then open `index.html` in a modern browser. No install, account, or build step is needed. Searching and adding listings run in the browser; saved listings are private to that browser on that device. Browser privacy settings may disable local storage.
+
+For the optional offline app-shell cache, serve the folder from localhost instead (service workers do not work from a `file://` URL). Python 3 is sufficient:
+
+```sh
+python3 -m http.server 8000
+```
+
+Then open <http://localhost:8000>. There are no third-party runtime dependencies or trackers.
 
 The prototype includes:
 
 - Search and category filters for essential services.
 - English and Vietnamese interface text.
 - A form for adding a service and exporting listings as JSON.
-- Illustrative sample listings, clearly labeled as examples.
+- An empty directory until a person adds a listing; there are no fake sample services.
 - Browser-local storage so saved listings stay on the device.
-- A cached app shell for low-connectivity use after the first visit (requires HTTPS or localhost).
+- A public-source URL and optional last-checked date on contributed listings.
+- A cached app shell for low-connectivity use after the first visit over HTTPS or localhost.
 
 ## Important limitations
 
 - This is a front-end prototype, not a live directory. Listings are stored only in the current browser and are not shared with other people.
-- Sample entries are fictional and must not be relied on for real-world help.
-- Listings are not independently verified. OpenBridge is not an emergency service; contact local emergency services directly when there is immediate danger.
+- A link and date are supplied by the contributor and do **not** mean OpenBridge has independently checked a listing. Confirm details with the service before relying on them.
+- OpenBridge is not an emergency service; contact local emergency services directly when there is immediate danger.
 - Do not enter private or sensitive personal information.
-
-## Run locally
-
-```sh
-python3 -m http.server 8000
-```
-
-Then visit <http://localhost:8000>.
 
 ## Where to go next
 

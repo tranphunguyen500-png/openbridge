@@ -4,8 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f6f7f2">
-    <meta name="description" content="Find essential services in your community. A lightweight, multilingual OpenBridge prototype.">
-    <title>OpenBridge — Find help around you</title>
+    <meta name="description" content="Search and locally save community-shared essential service listings. A lightweight, multilingual prototype.">
+    <title>OpenBridge — Community service directory</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%23185d4d'/%3E%3Cpath d='M11 20h18M20 11v18' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
     <link rel="stylesheet" href="styles.css">
     <script src="app.js" defer></script>
@@ -68,7 +68,7 @@
 
         <div class="results-bar">
           <p id="result-count" aria-live="polite"></p>
-          <span class="demo-note"><span class="demo-dot"></span><span data-i18n="demoNote">Examples are illustrative, not real listings</span></span>
+          <span class="demo-note"><span class="demo-dot"></span><span data-i18n="trustNote">Listings need a public source; none are independently verified</span></span>
         </div>
         <div class="service-grid" id="service-grid" aria-live="polite"></div>
         <div class="empty-state" id="empty-state" hidden>
@@ -88,7 +88,7 @@
         <button id="share-add" class="button button-light" type="button" data-i18n="shareButton">Share a service <span aria-hidden="true">→</span></button>
       </section>
 
-      <p class="safety-note"><span aria-hidden="true">ⓘ</span> <span data-i18n="safetyNote">OpenBridge is a prototype, not an emergency service. Sample listings are fictional; always verify details before visiting.</span></p>
+      <p class="safety-note"><span aria-hidden="true">ⓘ</span> <span data-i18n="safetyNote">OpenBridge is a prototype, not an emergency service. Listings are community-submitted and not independently verified; confirm details before relying on them.</span></p>
     </main>
 
     <footer class="footer">
@@ -106,7 +106,7 @@
           </div>
           <button class="icon-button" id="close-dialog" type="button" aria-label="Close">×</button>
         </div>
-        <p class="form-note" data-i18n="formNote">Only add public information. In this prototype, this listing is saved on your device and is not shared with others.</p>
+        <p class="form-note" data-i18n="formNote">Only add public information. This is saved on your device, is not shared with others, and is not independently verified.</p>
         <label for="service-name" data-i18n="nameLabel">Service name <span>*</span></label>
         <input id="service-name" name="name" required maxlength="90" autocomplete="organization">
         <div class="form-row">
@@ -133,6 +133,10 @@
         </div>
         <label for="service-location" data-i18n="locationLabel">Neighborhood or address <span>*</span></label>
         <input id="service-location" name="location" required maxlength="120" autocomplete="street-address">
+        <label for="service-source" data-i18n="sourceLabel">Public source URL <span>*</span></label>
+        <input id="service-source" name="source" type="url" required maxlength="300" placeholder="https://example.org/service" data-i18n-placeholder="sourcePlaceholder" autocomplete="url">
+        <label for="service-checked" data-i18n="checkedLabel">Date you last checked this information (optional)</label>
+        <input id="service-checked" name="checkedAt" type="date">
         <label for="service-description" data-i18n="descriptionLabel">What help is available?</label>
         <textarea id="service-description" name="description" rows="3" maxlength="300"></textarea>
         <div class="form-row">
